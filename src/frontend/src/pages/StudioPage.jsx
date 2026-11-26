@@ -39,6 +39,8 @@ export default function StudioPage({
   colabUrlInput,
   setColabUrlInput,
   colabStatusMsg,
+  gpuAccessKey,
+  setGpuAccessKey,
   onSaveColabUrl,
 }) {
   const [activeTab, setActiveTab] = useState(initialTab)
@@ -48,7 +50,7 @@ export default function StudioPage({
   const [personFile, setPersonFile] = useState(null)
   const [personPreview, setPersonPreview] = useState(null)
   const [preppedPersonPreview, setPreppedPersonPreview] = useState(null)
-  const [autoRefinePerson, setAutoRefinePerson] = useState(true)
+  const [autoRefinePerson, setAutoRefinePerson] = useState(false)
   const [personLoading, setPersonLoading] = useState(false)
 
   // Garment state
@@ -58,11 +60,12 @@ export default function StudioPage({
     (PREDEFINED_KURTAS.find((k) => k.id === initialKurtaId) || PREDEFINED_KURTAS[0]).image
   )
   const [canonicalPreview, setCanonicalPreview] = useState(null)
-  const [autoPerfectGarment, setAutoPerfectGarment] = useState(true)
+  const [autoPerfectGarment, setAutoPerfectGarment] = useState(false)
   const [garmentLoading, setGarmentLoading] = useState(false)
 
   // Try-On & Pose state
   const [selectedModel, setSelectedModel] = useState('catvton')
+  const [tryonMode, setTryonMode] = useState('upper_body')
   const [demoPose, setDemoPose] = useState('front')
   const [resultPose, setResultPose] = useState('front')
   const [generatedPoses, setGeneratedPoses] = useState({})
@@ -91,6 +94,7 @@ export default function StudioPage({
   }, [])
 
   const isGpuConnected = health?.mode === 'colab_gpu_live'
+  const gpuHeaders = () => health?.direct && gpuAccessKey ? { Authorization: `Bearer ${gpuAccessKey}` } : {}
   const directEndpoint = (path) => {
     if (health?.direct && health?.colab_gpu_url) {
       return `${health.colab_gpu_url}${path}`
@@ -240,8 +244,9 @@ export default function StudioPage({
       fd.append('category', 'tops')
       fd.append('garment_photo_type', 'flat-lay')
       fd.append('seed', '42')
+      fd.append('tryon_mode', tryonMode)
 
-      const res = await fetch(directEndpoint('/vton'), { method: 'POST', body: fd })
+      const res = await fetch(directEndpoint('/vton'), { method: 'POST', headers: gpuHeaders(), body: fd })
       const data = await res.json()
       if (!res.ok) throw new Error(data.detail || 'Try-on generation failed.')
       setError('')
@@ -295,7 +300,7 @@ export default function StudioPage({
       const fd = new FormData()
       fd.append('image', segFile)
       fd.append('seg_variant', segVariant)
-      const res = await fetch(directEndpoint('/segment'), { method: 'POST', body: fd })
+      const res = await fetch(directEndpoint('/segment'), { method: 'POST', headers: gpuHeaders(), body: fd })
       const data = await res.json()
       if (!res.ok) throw new Error(data.detail || 'Extraction failed.')
       setSegResult(data)
@@ -362,14 +367,18 @@ export default function StudioPage({
                 <span className="font-semibold text-slate-800">Studio Engine URL: </span>
                 {colabStatusMsg || (isGpuConnected ? 'Connected & ready' : 'Paste your live server URL to run custom try-on')}
               </p>
-              <div className="flex items-center gap-2 w-full sm:w-auto">
+              <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                 <input
                   type="url"
+                  aria-label="Live Colab server URL"
                   value={colabUrlInput}
                   onChange={(e) => setColabUrlInput(e.target.value)}
                   placeholder="https://your-server.trycloudflare.com"
                   className="text-xs px-3 py-1.5 rounded-lg border border-slate-300 bg-white flex-1 sm:w-72 focus:outline-none focus:ring-2 focus:ring-[#0F5C4D]"
                 />
+                <input type="password" aria-label="GPU access key" autoComplete="off"
+                  value={gpuAccessKey} onChange={(e) => setGpuAccessKey(e.target.value)}
+                  placeholder="GPU access key" className="text-xs px-3 py-1.5 rounded-lg border border-slate-300 bg-white w-36" />
                 <button
                   onClick={onSaveColabUrl}
                   className="text-xs font-semibold px-4 py-1.5 rounded-lg bg-[#0F5C4D] text-white hover:bg-[#0b473b] transition cursor-pointer"
@@ -384,6 +393,27 @@ export default function StudioPage({
 
       {/* Main Studio Workspace */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+        {activeTab === 'photo' && (
+          <section className="bg-white border border-slate-200 rounded-2xl p-4 space-y-3" aria-label="Outfit preview options">
+            <div className="flex flex-wrap gap-4">
+              <label className="text-sm font-semibold text-slate-700">Outfit coverage
+                <select value={tryonMode} onChange={(e) => setTryonMode(e.target.value)} disabled={loading}
+                  className="block mt-1 p-2 border border-slate-300 rounded-lg bg-white text-sm">
+                  <option value="upper_body">Kurta / choli</option>
+                  <option value="full_outfit">Top and bottom</option>
+                  <option value="flared_lehenga">Flared lehenga and choli</option>
+                </select>
+              </label>
+              <label className="text-sm font-semibold text-slate-700">Try-on model
+                <select value={selectedModel} onChange={(e) => setSelectedModel(e.target.value)} disabled={loading}
+                  className="block mt-1 p-2 border border-slate-300 rounded-lg bg-white text-sm">
+                  <option value="catvton">CatVTON</option><option value="fashn_vton_1_5">FASHN VTON 1.5</option>
+                </select>
+              </label>
+            </div>
+            <p className="text-xs text-slate-500">For kids or cross-age previews, upload the intended recipient. This transfers appearance and does not predict clothing size. With CatVTON, the recipient's detected dupatta is excluded from the edit mask.</p>
+          </section>
+        )}
         {/* Clean Mode Switcher */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="inline-flex flex-wrap gap-2 bg-white p-1.5 rounded-full border border-slate-200/80 shadow-xs">

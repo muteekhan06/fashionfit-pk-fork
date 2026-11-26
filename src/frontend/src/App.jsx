@@ -43,6 +43,7 @@ export default function App() {
   const [openFaq, setOpenFaq] = useState(0)
   const [colabUrlInput, setColabUrlInput] = useState('')
   const [colabStatusMsg, setColabStatusMsg] = useState('')
+  const [gpuAccessKey, setGpuAccessKey] = useState('')
 
   useEffect(() => {
     const onPopState = () => {
@@ -86,6 +87,7 @@ export default function App() {
           colab_gpu_url: cleaned,
           gpu: data.gpu || 'Live Studio Server',
           direct: true,
+          auth_required: Boolean(data.auth_required),
         })
         setColabStatusMsg('Connected to live studio server.')
         return true
@@ -157,6 +159,8 @@ export default function App() {
         colabUrlInput={colabUrlInput}
         setColabUrlInput={setColabUrlInput}
         colabStatusMsg={colabStatusMsg}
+        gpuAccessKey={gpuAccessKey}
+        setGpuAccessKey={setGpuAccessKey}
         onSaveColabUrl={handleSaveColabUrl}
       />
     )
