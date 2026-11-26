@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-26",
+  "drive_root": "https://drive.google.com/drive/folders/1aDpZcdx2XjBInfi0qN_Wvwneul8HApT6",
+  "folders": {
+    "00_START_HERE": "1Xcb9Z8oA5yYmNwbFcx7WK6K4M8ohrj4b",
+    "03_METADATA": "1fjbe9zusP6myaUbAqtpNz1lfGlBLkxVD",
+    "04_ANNOTATION": "1HaaikH1pd9a7Geafqs1wLfjJYjw-TPvw",
+    "05_SPLITS": "16G1_IKYqbd39LKVzSaOcLh5Wk3wU2CpN",
+    "07_CODE": "1BkrxGML16Dk04lc6OViq_IL-tJwSxzb5",
+    "08_NOTEBOOKS": "1fVtQW9ynQzfV5suVmK7Guy5OUqUCuFK5",
+    "09_MODELS": "1fFzhGy8X5BAlG5iFF7nMcJZoW4QtC7jB",
+    "10_RUNS": "1wA2EnPv3cwcr7Jul15D-nsNWf-4VLFXQ",
+    "11_REPORTS": "1BWR9fmUhraXqwk95-orRdzlwfhpthdNJ",
+    "12_DEMO": "1G1jMAolANPV6DPPyXJKjYG1U_at5eoSY",
+    "13_EXPORTS": "1Rh-h_srkBYFMsyo-Vxs0b-qdquM1jQze"
+  },
+  "uploads": [
+    {
+      "id": "1gLeWhamKr_Kkv4sVRr63PjOZJmkCnoXJ",
+      "name": "RUN_ORDER.txt",
+      "url": "https://drive.google.com/file/d/1gLeWhamKr_Kkv4sVRr63PjOZJmkCnoXJ/view?usp=drivesdk"
+    },
+    {
+      "id": "1ZRCMSEPrzbgBdcMyMOuIeyGWIrqAq018",
+      "name": "ANNOTATION_GUIDE.txt",
+      "url": "https://drive.google.com/file/d/1ZRCMSEPrzbgBdcMyMOuIeyGWIrqAq018/view?usp=drivesdk"
+    },
+    {
+      "id": "10RwlyJrYheUEeC_DA1FYP4dd3kRrW0EH",
+      "name": "ARCHITECTURE_AND_LIMITATIONS.txt",
+      "url": "https://drive.google.com/file/d/10RwlyJrYheUEeC_DA1FYP4dd3kRrW0EH/view?usp=drivesdk"
+    },
+    {
+      "id": "1WZORvcKnG5vBLuKhecGej6_L93VH3bGD",
+      "name": "OFFICIAL_SOURCES.txt",
+      "url": "https://drive.google.com/file/d/1WZORvcKnG5vBLuKhecGej6_L93VH3bGD/view?usp=drivesdk"
+    },
+    {
+      "id": "1VWuVulv5JyTrjIAf_0TbJP2g-WR4r5Zo",
+      "name": "VERIFICATION.txt",
+      "url": "https://drive.google.com/file/d/1VWuVulv5JyTrjIAf_0TbJP2g-WR4r5Zo/view?usp=drivesdk"
+    },
+    {
+      "id": "1OdvgXug4Hh_qygk5-WMIZJttLshPaMEC",
+      "name": "FashionFit_Advisor_V4_Code.zip",
+      "url": "https://drive.google.com/file/d/1OdvgXug4Hh_qygk5-WMIZJttLshPaMEC/view?usp=drivesdk"
+    },
+    {
+      "id": "1gi9Fgl1fgcQOTuLgDgDNLYQZg99MG6yk",
+      "name": "CODE_SHA256.txt",
+      "url": "https://drive.google.com/file/d/1gi9Fgl1fgcQOTuLgDgDNLYQZg99MG6yk/view?usp=drivesdk"
+    },
+    {
+      "id": "1LxTv8PQnWZGVfDmyHY_DW6oc77WAXia7",
+      "name": "00_Audit_and_Prepare.ipynb",
+      "url": "https://colab.research.google.com/drive/1LxTv8PQnWZGVfDmyHY_DW6oc77WAXia7"
+    },
+    {
+      "id": "136Lvm_Rj_N3Sooy-AGSZx3PgWX__V28H",
+      "name": "01_Import_Reviewed_Labels_Freeze.ipynb",
+      "url": "https://colab.research.google.com/drive/136Lvm_Rj_N3Sooy-AGSZx3PgWX__V28H"
+    },
+    {
+      "id": "1uzodoO55nPncntkWy6pHj0e7ODpxpp0R",
+      "name": "02_Train_and_Evaluate_Universal_Parser.ipynb",
+      "url": "https://colab.research.google.com/drive/1uzodoO55nPncntkWy6pHj0e7ODpxpp0R"
+    },
+    {
+      "id": "1IGJDo2MF7m6vsQ_-jRLa52fzCTPTom55",
+      "name": "03_SOTA_Kids_Bridal_CrossAge.ipynb",
+      "url": "https://colab.research.google.com/drive/1IGJDo2MF7m6vsQ_-jRLa52fzCTPTom55"
+    },
+    {
+      "id": "1h_ZcXaftPx4_qvwiho6i_6watc2H3kRo",
+      "name": "04_Mask_Ablation.ipynb",
+      "url": "https://colab.research.google.com/drive/1h_ZcXaftPx4_qvwiho6i_6watc2H3kRo"
+    },
+    {
+      "id": "1LokXiq80bjdHQGDeTfTuAVaqv1RejMmZ",
+      "name": "05_Blind_Review_and_Report.ipynb",
+      "url": "https://colab.research.google.com/drive/1LokXiq80bjdHQGDeTfTuAVaqv1RejMmZ"
+    },
+    {
+      "id": "1u2IFdqUSLalZuneYOOFli-OpK39w3z8M",
+      "name": "06_Live_GPU_Server.ipynb",
+      "url": "https://colab.research.google.com/drive/1u2IFdqUSLalZuneYOOFli-OpK39w3z8M"
+    },
+    {
+      "id": "1Q8vHvVPKk8q3fl4wB8jHOjvjz12_Pf1B",
+      "name": "07_Genuine_CatVTON_LoRA.ipynb",
+      "url": "https://colab.research.google.com/drive/1Q8vHvVPKk8q3fl4wB8jHOjvjz12_Pf1B"
+    },
+    {
+      "id": "106KYBk1tj7qdgnmlt2jZ5VzuUYSG1x9a",
+      "name": "PACKAGE_RECEIPT.json",
+      "url": "https://drive.google.com/file/d/106KYBk1tj7qdgnmlt2jZ5VzuUYSG1x9a/view?usp=drivesdk"
+    },
+    {
+      "id": "1TXQYeuhkBISPdZ8JWqgWyaMIQ9HN_mc0",
+      "name": "FashionFit_PK_Advisor_V4_2026-11-26_Ready.zip",
+      "url": "https://drive.google.com/file/d/1TXQYeuhkBISPdZ8JWqgWyaMIQ9HN_mc0/view?usp=drivesdk"
+    }
+  ],
+  "verification": "17 local tests; frontend build passed; no V4 GPU execution yet."
+}
