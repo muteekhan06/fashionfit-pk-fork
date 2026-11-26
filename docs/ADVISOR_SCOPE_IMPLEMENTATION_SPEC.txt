@@ -1,0 +1,58 @@
+Advisor-required extension - 26 November 2026
+
+Required scope: adult Pakistani womenswear, kids' ethnic wear, bridal/flared
+outfits, and adult-to-child / child-to-adult visual appearance transfer.
+
+Success is measured separately for each domain. This is image-based appearance
+transfer, not physical sizing, tailoring, guaranteed identity preservation, or
+proof that a fixed number of catalog photographs guarantees model quality.
+
+Existing material: 95 adult annotated images; 180 kids and 180 formal candidates.
+Start annotation with the existing 100-outfit V3 packet (50 kids/50 formals),
+then expand in batches if quality and GPU time permit. Review every visible
+component; absent classes remain absent. SAM-assisted outlines require correction.
+
+Implementation is isolated in the advisor-required-domains-2026-11-26 worktree.
+The original main branch, released results and old Drive experiments stay intact.
+GPU code runs only on Colab. No neural training/inference on the local laptop.
+
+Pipeline:
+1. Audit inputs; preserve source/SKU/domain hashes and prior adult split.
+2. Build/export SKU-disjoint annotation packets and strict annotation status.
+3. Import Roboflow COCO polygons/RLE, joined by manifest identifiers; do not infer
+   domain from incidental filename substrings. Unknown labels fail clearly.
+4. Freeze all SKU families and near-duplicate groups across train/val/test.
+   Require reviewed GT and nonzero kids/formal support before universal training.
+5. Train a native four-class SegFormer-B2 and evaluate all three domains on fixed
+   held-out labels. Save per-class/per-image metrics, CMs, overlays and class support.
+6. Benchmark real author CatVTON and official FASHN; preserve all outputs/failures.
+   Compare adult->adult, child->child, adult->child, child->adult and bridal modes.
+7. Controlled target-mask baseline/universal/manual comparisons keep all generation
+   parameters and images fixed. No Gemini reconstruction in research comparisons.
+8. Genuine CatVTON attention LoRA is a separately versioned optional training arm,
+   initialized from the released attention weights. Pseudo-reference reconstruction
+   must be labeled and never substituted for independent unpaired try-on evidence.
+9. Neutral review packets, two independent reviewers, per-scenario conclusions.
+10. Colab-backed product exposes upper/full/flared modes and actual parser readiness.
+
+Validation gates:
+- No human approval is inferred from automated annotation or filenames.
+- Universal training cannot silently fall back to adult-only labels.
+- A missing checkpoint/model must not be replaced and still labeled adapted.
+- Freeze dataset and config hashes before resume; retain old experiment versions.
+- Image-pair counts and unique garments/people are separate quantities.
+- Missing mask classes are unsupported, not perfect detection.
+- Cross-age outputs preserve the recipient's age; no age transformation is requested.
+
+Deliverables: isolated code, CPU-tested contracts and fixtures, organized Colab
+notebooks, Drive folder, annotation guide and run-order/status report. Publish no
+new GitHub code or live deployment until the concrete changes are reviewed.
+
+Commands (from research/advisor_v4):
+  python -m unittest discover -s tests -v
+  python -m fashionfit_v4 --help
+Frontend check: npm run build from src/frontend using existing dependencies.
+
+Remaining human-dependent work: Roboflow account sign-in if needed, review/correct
+new masks, and independent ratings. These remain explicit pending tasks; code and
+baseline experiments may proceed without pretending this work is completed.
