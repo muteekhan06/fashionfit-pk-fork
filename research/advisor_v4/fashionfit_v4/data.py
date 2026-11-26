@@ -5,6 +5,7 @@ import io
 import json
 import random
 import zipfile
+from datetime import date
 from collections import Counter, defaultdict
 from pathlib import Path
 import numpy as np
@@ -32,6 +33,7 @@ def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 def freeze(path,obj):
     path=Path(path)
+    obj=json.loads(json.dumps(obj,sort_keys=True))
     if path.exists() and json.loads(path.read_text(encoding='utf-8')) != obj:
         raise ValueError(f'Frozen protocol changed: {path}. Create a new experiment version; do not overwrite evidence.')
     write_json(path,obj)
@@ -70,7 +72,7 @@ def rasterize(h,w,annotations,class_map):
                 if m.ndim==3: m=np.any(m,axis=2)
                 if m.shape!=(h,w): raise ValueError('RLE dimensions differ from annotation image')
             else: raise ValueError('Missing/unsupported segmentation; bounding boxes are not semantic masks')
-            out[m]=cls
+            out[np.asarray(m,dtype=bool)]=cls
     return out
 
 def grouped_splits(rows,seed=42):
@@ -175,6 +177,7 @@ def import_coco(root,zip_path,inventory,reviews,historical=False):
                 review=review_map.get(iid,{})
                 if not historical and (review.get('review_status')!='human_reviewed' or not review.get('reviewer_id','').strip() or not review.get('reviewed_at','').strip()):
                     raise ValueError(f'Human review record missing for {iid}. Correct labels and complete reviewed_images.csv first.')
+                if not historical: date.fromisoformat(review['reviewed_at'])
                 image=Image.open(io.BytesIO(z.read(str(parent/im['file_name']).replace('\\','/')))).convert('RGB')
                 w,h=image.size
                 if (w,h)!=(int(im['width']),int(im['height'])): raise ValueError('COCO image dimensions mismatch')
