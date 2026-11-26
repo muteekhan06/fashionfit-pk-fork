@@ -1,0 +1,23 @@
+{
+  "package": "FashionFit_PK_Advisor_V4_2026-11-26",
+  "code_sha256": "84b862fca88cb0aed1656d2d674883db978742faaa5a818274e8d521ace01fb0",
+  "gpu_execution": "not_executed_locally",
+  "human_review": "pending_actual_Roboflow_corrections",
+  "files": {
+    "00_START_HERE/ANNOTATION_GUIDE.txt": "3df88bb690a718684bbe91028574de1201b5310c9ba50aec7775aa7fa013479a",
+    "00_START_HERE/ARCHITECTURE_AND_LIMITATIONS.txt": "b003fc515897c1d1774233295501f3d38e16b915128758dc30f660e108163b9b",
+    "00_START_HERE/OFFICIAL_SOURCES.txt": "265a5689d20609f439bf776809e731a4b959bc55fe7e0248c33f9c56c7b5a22f",
+    "00_START_HERE/RUN_ORDER.txt": "1a57989ecdaccf994b3d1d41ef260813ccac62844fe433b5b4a29d1256094b59",
+    "00_START_HERE/VERIFICATION.txt": "a4c5d3a0b990da0f02bce4e52ef076ed08f5ffa47cf16ac46eff8ed522c850b7",
+    "07_CODE/CODE_SHA256.txt": "c17377c928085c61511c168969647c4325a73cde4ea628f60c57933007955323",
+    "07_CODE/FashionFit_Advisor_V4_Code.zip": "84b862fca88cb0aed1656d2d674883db978742faaa5a818274e8d521ace01fb0",
+    "08_NOTEBOOKS/00_Audit_and_Prepare.ipynb": "05fc3e0099dd84982a41c8aabef3ba9b977ea1eabb34bc24181890b4ab7dd2b4",
+    "08_NOTEBOOKS/01_Import_Reviewed_Labels_Freeze.ipynb": "e3b946e0b87f5dcfb36a253a39c100377e8acd5de4b2c6814a322f102a5ac39f",
+    "08_NOTEBOOKS/02_Train_and_Evaluate_Universal_Parser.ipynb": "d4a0450342139767fec27da63cbe0e81dcac6f4f3e7a38808566b780fe8dd485",
+    "08_NOTEBOOKS/03_SOTA_Kids_Bridal_CrossAge.ipynb": "caeaaf7a2f22a5940202a02ea17b89960ea6e96cd21beb64e7ffef979eebb578",
+    "08_NOTEBOOKS/04_Mask_Ablation.ipynb": "ba1cd78a3535a48b2f9289d57ba68cb93d446471232073b5f86c8b3cd795355d",
+    "08_NOTEBOOKS/05_Blind_Review_and_Report.ipynb": "f27918b39622d1cc4cacd9863484d078eb2615c2e2217db57b28817ff4992cca",
+    "08_NOTEBOOKS/06_Live_GPU_Server.ipynb": "b0ff6f60f5888cc265bf9a44d8624e898d1284467cf580bc16d8fbabffd7d3ed",
+    "08_NOTEBOOKS/07_Genuine_CatVTON_LoRA.ipynb": "8267f83f1bf7143778289f4cdd6ea4e82384e9c2f13f19713fb47d1e4624d151"
+  }
+}

@@ -1,0 +1,15 @@
+LOCAL VERIFICATION — 26 November 2026
+
+17 unittest checks passed (no failures, no skips).
+Includes COCO polygon/RLE import, reviewer gate, exact duplicate split refusal,
+SKU-family grouping, absent-class metrics, immutable protocol restart, age/type
+verified case selection, Wilson interval limits, 8 notebook AST/code-hash checks,
+and HTTP authentication/upload validation with MOCKED hardware only.
+
+React/Vite production build passed. Existing dependencies reused by a junction;
+no new model weights downloaded locally. Browser control verified outfit mode
+selection and the GPU access key field. Public production app was not changed.
+
+NOT EXECUTED: V4 GPU model loading, segmentation training, LoRA training, VTON
+inference, convergence or human review of new outputs. These remain Colab and
+human-review stages. A successful CPU test is not a model quality result.

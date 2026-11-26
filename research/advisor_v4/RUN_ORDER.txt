@@ -1,0 +1,58 @@
+FASHIONFIT-PK — ADVISOR-REQUIRED EXTENSION
+Prepared 26 November 2026. Target presentation: 1 December 2026.
+
+Goal: build and measure Pakistani clothing appearance transfer for adult women,
+children, formal/bridal clothing and both adult-to-child and child-to-adult
+directions. Improve visible clothing segmentation, then test whether that
+improvement actually improves diffusion try-on. Physical size prediction and
+100% garment reconstruction are not promised.
+
+New Google Drive root:
+MyDrive/FashionFit_PK_Advisor_V4_2026-11-26/
+https://drive.google.com/drive/folders/1aDpZcdx2XjBInfi0qN_Wvwneul8HApT6
+
+START NOW
+1. Finish correcting the EXISTING Roboflow V3 masks, not a duplicate upload.
+   The signed-in review job was opened for you. See ANNOTATION_GUIDE.txt.
+2. Open 08_NOTEBOOKS/00_Audit_and_Prepare.ipynb in Colab; run on CPU.
+3. Export corrected approved originals from Roboflow as COCO Segmentation.
+   Save it as 04_ANNOTATION/incoming/V3_REVIEWED.coco.zip in this new root.
+4. Complete 04_ANNOTATION/reviewed_images.csv from the generated template.
+   Genuine reviewer, actual date and human_reviewed status for each corrected
+   image. Unreviewed auto masks are not ground truth.
+5. Run 01_Import_Reviewed_Labels_Freeze.ipynb. Then fill its generated
+   04_ANNOTATION/garment_attributes.csv for eligible held-out cases. Confirm
+   adult/child, single person, and actual lehenga_choli vs kurta_suit or gown.
+   Run the case-gallery cell and inspect each source and recipient pair.
+6. GPU runtime: 02_Train_and_Evaluate_Universal_Parser.ipynb.
+   Reviewed adult, kids and formal train/val/test are required; no adult-only
+   model is silently relabeled universal.
+7. GPU runtime: 03_SOTA_Kids_Bridal_CrossAge.ipynb. Up to 24 fixed cases, with
+   CatVTON+baseline mask, FASHN internal processing, CatVTON+adapted mask.
+8. GPU runtime: 04_Mask_Ablation.ipynb. Six fixed scenarios, baseline/adapted/
+   manual target masks: 18 planned results. Same source references and seeds.
+9. GPU runtime: 07_Genuine_CatVTON_LoRA.ipynb. Train the released CatVTON
+   attention with LoRA for the fixed 300-update pilot and evaluate the same
+   held-out scenarios. This is a measured experiment, not assumed improvement.
+10. CPU runtime: 05_Blind_Review_and_Report.ipynb. Complete all intended runs
+    before locking the review packet. Mutee and Abdullah independently score
+    the new results. Old R2 scores cannot be copied. Re-upload reviewer CSVs,
+    rerun report cells and inspect the exported results ZIP.
+11. For a live demonstration: 06_Live_GPU_Server.ipynb, with the separately
+    updated local front end. Enter temporary server URL and private GPU key.
+
+DON'T DO THESE
+- Do not run neural inference/training on the laptop.
+- Do not overwrite older Drive experiments, trained weights or reviews.
+- Do not treat a pending class/scenario as passed.
+- Do not change frozen cases, splits or settings after seeing test results.
+- Do not score your own model automatically and call it human evaluation.
+- Do not describe long formal kameez/trousers as tested bridal lehengas.
+
+CURRENT STATUS
+Code package and notebooks prepared; local checks are recorded separately.
+No new V4 GPU training, try-on output or human review is claimed yet.
+Roboflow status last observed: 100 images, 97 annotated, 2 approved,
+1 unannotated. User review may have progressed since that observation.
+If a mandatory scenario lacks reviewed data, report exactly that gap while
+completing the other valid experiments. Do not fabricate its result.

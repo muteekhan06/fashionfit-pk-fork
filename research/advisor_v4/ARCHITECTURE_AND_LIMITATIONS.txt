@@ -1,0 +1,87 @@
+FASHIONFIT-PK ADVISOR V4 — ARCHITECTURE AND EVIDENCE
+
+This separate worktree and Drive folder extend mandatory scope without
+overwriting the original app, R2 results, adult Gold model or V3 raw data.
+
+INPUTS READ IN PLACE
+MyDrive/FashionFit_PK_FYP2_Research/01_PK_VTON_DATASET/
+MyDrive/FashionFit_PK_V3_Kids_Formal_Extension/01_KIDS_AND_FORMAL_DATA/
+Historical adult Gold checkpoint under FashionFit_PK_FYP2_Research/
+02_SEGFORMER_4CLASS_RUNS/segformer_b2_4class_gold_v1/best_checkpoint.
+
+NEW ROOT: FashionFit_PK_Advisor_V4_2026-11-26
+00_START_HERE: instructions and limitations
+02_DATA: original-size reviewed images/masks created by import, not invented
+03_METADATA: hash-bound inventory, counts and provenance
+04_ANNOTATION: existing-job plan, incoming reviewed COCO and reviewer records
+05_SPLITS: family-grouped train/val/test, immutable cases and review galleries
+07_CODE: SHA256-bound code ZIP plus environment pins
+08_NOTEBOOKS: eight Colab notebooks; each works from a fresh runtime
+09_MODELS: new three-domain parser and genuine CatVTON LoRA checkpoints
+10_RUNS: protocol files, real raw outputs, masks, logs and runtime measures
+11_REPORTS: neutral blinded packets, independent ratings and conclusions
+12_DEMO: demo-specific artifacts; never silently treated as research evidence
+13_EXPORTS: report/output export, not redistribution of the entire catalog
+
+PIPELINE
+Catalog image -> reviewed visible-clothing labels -> frozen family splits ->
+SegFormer-B2 three-domain adaptation -> per-domain segmentation evaluation.
+Source visible-fabric reference + recipient + target edit mask -> genuine
+author CatVTON or official FASHN -> raw output + provenance -> blind review.
+Baseline/adapted/manual target masks are compared with a fixed source,
+recipient, seed and edit policy. FASHN does not accept that external-mask
+ablation and is reported separately with its own internal processing.
+
+REQUIRED TEST SCENARIOS
+adult->adult, child->child, adult->child, child->adult, formal top transfer,
+actual lehenga+choli full-outfit transfer. Up to four fixed cases per scenario.
+These are catalog-derived appearance tests. Recipient age and identity must
+remain unchanged; transferring a pattern does not establish wearable size.
+
+GENUINE CATVTON ADAPTATION
+The original trained CatVTON attention is loaded before LoRA. The network
+uses the author's height-wise person/reference latent concatenation and
+no text encoder conditioning. Only self-attention projection LoRA is trained.
+Pseudo references are human-mask cutouts from the training target itself:
+this is reconstruction supervision, with a gap from cross-person transfer.
+Only train IDs are used. Fixed 300 optimizer updates; held-out test compares
+no-LoRA vs LoRA. No improvement is assumed. Earlier generic-inpainting LoRA
+weights are not used as genuine CatVTON weights.
+
+EVALUATION
+Segmentation: per-domain and overall confusion matrices, foreground mIoU,
+per-class IoU/Dice, class support, dupatta false positives, visual overlays.
+VTON: runtime/VRAM and two independent blinded reviewers rating design,
+silhouette, identity and artifact cleanliness. All scores >=4 and no major
+artifact from both reviewers defines the stated human acceptance criterion.
+This is not calibrated try-on accuracy. No paired ground-truth target exists
+for these cross-person cases, so unpaired SSIM/LPIPS/FID is not used as proof.
+
+LIMITS TO STATE TO THE COMMITTEE
+- Existing catalog photos may share people and visual design families even
+  across SKU splits. Exact hashes and SKU grouping do not remove every such
+  overlap. Do not call this an independent-person benchmark.
+- Formal catalogs can contain kameez/trousers or gowns instead of lehengas.
+  Actual garment-type review is required, not inferred from folder names.
+- Only visible fabric is extracted. Hidden embroidery, full flat-lay shape
+  and back views cannot be recovered faithfully by segmentation.
+- Detected recipient dupatta pixels are excluded from CatVTON edit masks;
+  raw diffusion can still drift outside them. New dupatta transfer is not
+  established. FASHN has its own internal processing and different controls.
+- Flared edit masks allow more skirt space but can affect nearby skin or
+  background. They are experimental, not perfect geometry or drape simulation.
+- Old adult Gold used stretch preprocessing; new parser uses letterboxing.
+  That comparison is a system comparison with preprocessing differences.
+- All-domain minimum counts are import gates, not sufficient statistical
+  evidence. Report actual sample counts and negative results.
+- CPU tests and notebook syntax checks do not verify GPU compatibility,
+  convergence, performance or improved outputs. Only executed runs do that.
+- Image use/redistribution rights remain source-specific. No public dataset
+  license is invented. Keep source data private; public export is manifests.
+
+DEMO
+Token-protected FastAPI Colab worker. Front end has outfit-coverage choices
+and in-memory GPU access key. Optional generative input cleanup defaults off
+so the research preview uses the actual uploaded source. Temporary Cloudflare
+tunnel is for the demonstration, not production hosting. The existing public
+site has not been redeployed. New live worker does not silently load LoRA.

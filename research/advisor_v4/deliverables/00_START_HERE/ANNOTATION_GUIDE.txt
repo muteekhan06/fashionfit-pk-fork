@@ -1,0 +1,58 @@
+ROBOFLOW REVIEW — WHAT YOU MUST DO
+
+Existing project: FashionFit-PK-V3-Kids-Formal
+Review job:
+https://app.roboflow.com/mutees-workspace/fashionfit-pk-v3-kids-formal/annotate/job/Xawq7nZYajWgWwVWEhob?startReviewing=1
+
+The current annotations were checked in Raw Data: they are pixel masks, not
+just bounding boxes. Most are automatic proposals and still require review.
+Do not redraw everything if an existing mask is already correct.
+
+For each image, inspect these exact labels:
+1. kurta_kameez: visible top, kameez, choli, sleeves, or a single-piece gown.
+2. bottom: visible separate trousers, shalwar, skirt or lehenga.
+3. dupatta: visible dupatta or shawl, including sections over the top.
+4. other: skin, face, hair, background and accessories; no garment annotation.
+5. ignore: genuinely ambiguous regions if needed; do not use it to hide errors.
+
+VISIBLE FABRIC ONLY
+- If dupatta covers kurta, that area is dupatta. Do not invent hidden kurta.
+- Disconnected pieces can share the same class. They need not be merged.
+- A visible inner fold is still kurta fabric. Empty gaps/background are not.
+- If trousers/dupatta are not visible, do not draw them or invent them.
+- A long one-piece gown's lower half is not a separate lehenga.
+- Keep fingers, arms, hair, handbag and background outside clothing masks.
+- Correct obvious missing sleeves/hems and spilled boundaries.
+- Sheer fabric: follow visible fabric conservatively; mark uncertain pixels
+  consistently. Document ambiguity rather than claiming perfect masks.
+
+Only press Approve after checking all visible classes. Reject unsuitable or
+unresolvable images. Next image: repeat. The original project is currently
+public; no sharing changes were made by this package. Use only appropriate
+catalog research sources and do not add private child photos to a public job.
+
+EXPORT
+Use approved originals, COCO Segmentation, no resizing, no augmentations.
+Image names must keep their manifest image_id. Include the exported images
+and _annotations.coco.json. Save ZIP here:
+MyDrive/FashionFit_PK_Advisor_V4_2026-11-26/04_ANNOTATION/incoming/V3_REVIEWED.coco.zip
+
+REVIEW RECORDS
+Run notebook 00 to generate reviewed_images_TEMPLATE.csv. Save a completed
+copy as reviewed_images.csv beside it. Keep only images actually included
+in the reviewed export. Required columns:
+image_id,reviewer_id,reviewed_at,review_status,notes
+Example date format: 2026-11-26. Use the actual review date and actual person.
+review_status must be human_reviewed only after genuine correction/review.
+
+CASE ATTRIBUTES (not segmentation labels)
+Notebook 01 creates garment_attributes.csv for held-out reviewed images.
+age_group=adult or child; single_person=true or false;
+garment_type=kurta_suit, lehenga_choli, gown or other.
+Use lehenga_choli only for an actual separate flared skirt with a top.
+If no such held-out source exists, bridal_full remains pending until you
+collect/review suitable data in a new frozen study version. A wider mask
+cannot by itself prove bridal specialization.
+
+You and Abdullah may divide review images, but do not claim both reviewed
+an image unless both actually did. Preserve reviewer attribution in CSV.

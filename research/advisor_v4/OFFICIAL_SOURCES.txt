@@ -1,0 +1,27 @@
+Verified primary sources for implementation (26 November 2026):
+
+CatVTON author source, pinned Hugging Face Space:
+https://huggingface.co/spaces/zhengchong/CatVTON/tree/24a6952918a8c6168b89ae32ad61e7e447e3987b
+https://huggingface.co/zhengchong/CatVTON/tree/2969fcf85fe62f2036605716f0b56f0b81d01d79
+Author source and attention are explicitly verified at runtime. Preserve
+CC-BY-NC-SA-4.0 weight usage requirements; do not assume commercial rights.
+
+Official FASHN VTON 1.5 source and declared dependencies:
+https://github.com/fashn-AI/fashn-vton-1.5/tree/7c0f10af3f91ad4048fe9729c470a13ef905d25a
+https://huggingface.co/fashn-ai/fashn-vton-1.5/tree/7720683168567eb5a2a4c67f15116c6e29c83ded
+Supports tops, bottoms and one-pieces; flat-lay or model-photo references.
+An official model release does not by itself establish a top-conference
+publication or best performance on our Pakistani data.
+
+Pretrained clothes parser:
+https://huggingface.co/mattmdjaga/segformer_b2_clothes/tree/584abc1e1d260e23c0fc627c5217a09b2b461046
+
+COCO RLE decoding implementation:
+https://github.com/cocodataset/cocoapi/tree/master/PythonAPI/pycocotools
+
+Cloudflare temporary demo tunnels:
+https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/
+
+SAM-assisted annotation remains a possible review aid. Existing Roboflow
+pixel masks can be corrected directly. No SAM model is represented as
+100% accurate or as a replacement for ground-truth review in this package.
