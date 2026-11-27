@@ -11,7 +11,7 @@
     "00_START_HERE/VERIFICATION.txt": "a4c5d3a0b990da0f02bce4e52ef076ed08f5ffa47cf16ac46eff8ed522c850b7",
     "07_CODE/CODE_SHA256.txt": "c17377c928085c61511c168969647c4325a73cde4ea628f60c57933007955323",
     "07_CODE/FashionFit_Advisor_V4_Code.zip": "84b862fca88cb0aed1656d2d674883db978742faaa5a818274e8d521ace01fb0",
-    "08_NOTEBOOKS/00_Audit_and_Prepare.ipynb": "05fc3e0099dd84982a41c8aabef3ba9b977ea1eabb34bc24181890b4ab7dd2b4",
+    "08_NOTEBOOKS/00_Audit_and_Prepare.ipynb": "e963899b66e4adc709ec4c9930b72c20c65d25f56f1ac2cfc4efbfb141b6558e",
     "08_NOTEBOOKS/01_Import_Reviewed_Labels_Freeze.ipynb": "e3b946e0b87f5dcfb36a253a39c100377e8acd5de4b2c6814a322f102a5ac39f",
     "08_NOTEBOOKS/02_Train_and_Evaluate_Universal_Parser.ipynb": "d4a0450342139767fec27da63cbe0e81dcac6f4f3e7a38808566b780fe8dd485",
     "08_NOTEBOOKS/03_SOTA_Kids_Bridal_CrossAge.ipynb": "caeaaf7a2f22a5940202a02ea17b89960ea6e96cd21beb64e7ffef979eebb578",

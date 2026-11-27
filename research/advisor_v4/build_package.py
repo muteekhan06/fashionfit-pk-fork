@@ -78,6 +78,46 @@ import pandas as pd
 from PIL import Image
 '''
 
+AUDIT_RUNNER='''
+from pathlib import Path
+import sys,time,threading
+from fashionfit_v4 import data
+
+root,drive=map(Path,sys.argv[1:3])
+print('[audit] Loading source manifests from Google Drive...',flush=True)
+manifests=[drive/'FashionFit_PK_FYP2_Research/01_PK_VTON_DATASET/pk_vton_manifest.csv',
+    drive/'FashionFit_PK_V3_Kids_Formal_Extension/01_KIDS_AND_FORMAL_DATA/v3_kids_formal_manifest.csv']
+total=sum(len(data.read_csv(p)) for p in manifests)
+print(f'[audit] {total} source images. Reading Drive files can be slow; no GPU is needed.',flush=True)
+original_sha=data.sha
+state={'completed':0,'current':'waiting for first image','phase':'hashing source images'}
+stop=threading.Event(); started=time.monotonic()
+def heartbeat():
+    while not stop.wait(20):
+        print(f"[audit heartbeat] {state['completed']}/{total} hashes completed; phase={state['phase']}; elapsed={time.monotonic()-started:.0f}s; current={state['current']}",flush=True)
+def progress_sha(path):
+    state['current']=str(path)
+    print(f"[audit {state['completed']+1}/{total}] Reading {path}",flush=True)
+    t=time.monotonic(); digest=original_sha(path)
+    state['completed']+=1
+    print(f"[audit {state['completed']}/{total}] Hash OK ({time.monotonic()-t:.1f}s)",flush=True)
+    if state['completed']==total:state['phase']='checking splits and writing metadata'
+    return digest
+threading.Thread(target=heartbeat,daemon=True).start()
+data.sha=progress_sha
+try:
+    data.build_inventory(root,drive)
+    print(f"[audit] COMPLETE: {state['completed']}/{total} source hashes; elapsed={time.monotonic()-started:.1f}s",flush=True)
+finally:
+    stop.set();data.sha=original_sha
+'''
+
+def audit_progress_cell():
+    return "# Same integrity checks, with unbuffered progress and a slow-read heartbeat.\n"+\
+        'audit_runner = CODE / "audit_with_progress.py"\n'+\
+        'audit_runner.write_text('+repr(textwrap.dedent(AUDIT_RUNNER).strip())+', encoding="utf-8")\n'+\
+        'checked([PY, "-u", audit_runner, ROOT, ROOT.parent], "audit_progress.log")'
+
 def notebook(name,title,cells,gpu=False):
     data=dict(nbformat=4,nbformat_minor=5,metadata=dict(kernelspec=dict(name='python3',display_name='Python 3'),language_info=dict(name='python'),colab=dict(name=name),**({'accelerator':'GPU'} if gpu else {})),
         cells=[md('# '+title+'\n\n26 November 2026. Separate advisor-required extension. Existing research folders are preserved.\n\nThis notebook has been syntax-checked locally; GPU execution and model quality must be verified in Colab.'),code(BOOT.replace('__CODE_SHA__',CODE_SHA)),code(GPU if gpu else CPU),*cells])
@@ -90,12 +130,12 @@ def build():
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
         for folder in ['fashionfit_v4','tests']:
             for p in sorted((HERE/folder).glob('*.py')):
-                if p.name not in {'test_package.py','test_server_contract.py'}: z.write(p,p.relative_to(HERE).as_posix())
+                if p.name not in {'test_package.py','test_server_contract.py','test_audit_progress.py'}: z.write(p,p.relative_to(HERE).as_posix())
         z.write(HERE/'requirements_gpu.txt','requirements_gpu.txt')
     CODE_SHA=hashlib.sha256(archive.read_bytes()).hexdigest()
     notebook('00_Audit_and_Prepare.ipynb','00 — Audit source images and prepare the annotation plan',[
         md('Run on a CPU runtime. Requires the existing adult and V3 dataset folders in MyDrive. The audit hashes images and preserves the historical adult split. It reuses the existing 100-image Roboflow job; do not upload that packet again.'),
-        code("study('audit')"),code(SHOW+"\ndisplay(pd.read_csv(ROOT/'03_METADATA/inventory.csv').groupby(['domain','split']).size().rename('images'))\ndisplay(pd.read_csv(ROOT/'04_ANNOTATION/annotation_plan.csv').groupby(['domain','split']).size().rename('planned_reviews'))"),
+        code(audit_progress_cell()),code(SHOW+"\ndisplay(pd.read_csv(ROOT/'03_METADATA/inventory.csv').groupby(['domain','split']).size().rename('images'))\ndisplay(pd.read_csv(ROOT/'04_ANNOTATION/annotation_plan.csv').groupby(['domain','split']).size().rename('planned_reviews'))"),
         md('Next: manually correct the masks in the existing FashionFit-PK-V3-Kids-Formal Roboflow job. Export original, approved images as COCO Segmentation with no resizing or augmentation. Put the ZIP in `04_ANNOTATION/incoming/V3_REVIEWED.coco.zip`. Follow ANNOTATION_GUIDE.txt. Zero new masks are assumed reviewed until you actually review them.')])
     notebook('01_Import_Reviewed_Labels_Freeze.ipynb','01 — Import genuine reviewed masks and freeze splits',[
         md('Complete `04_ANNOTATION/reviewed_images.csv` from the template. Exact fields: image_id, reviewer_id, reviewed_at (YYYY-MM-DD), review_status=human_reviewed, notes. Only list images you genuinely inspected and corrected. The COCO export must contain exactly reviewed originals, not unreviewed or augmented examples.'),
