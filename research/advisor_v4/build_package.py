@@ -118,6 +118,63 @@ def audit_progress_cell():
         'audit_runner.write_text('+repr(textwrap.dedent(AUDIT_RUNNER).strip())+', encoding="utf-8")\n'+\
         'checked([PY, "-u", audit_runner, ROOT, ROOT.parent], "audit_progress.log")'
 
+IMPORT_RUNNER='''
+from pathlib import Path
+import sys,time,threading,json,zipfile
+from fashionfit_v4 import data
+
+root,drive=map(Path,sys.argv[1:3])
+state={'archive':'loading inventory','total':0,'completed':0,'all_completed':0,'current':'','phase':'starting import'}
+stop=threading.Event();started=time.monotonic()
+original_import,original_match,original_rasterize,original_sha=data.import_coco,data.match_image,data.rasterize,data.sha
+print('[import] Starting reviewed COCO import. This is CPU work, not model training.',flush=True)
+def heartbeat():
+    while not stop.wait(20):
+        print(f"[import heartbeat] {state['archive']}: {state['completed']}/{state['total']} saved; total={state['all_completed']}; phase={state['phase']}; current={state['current']}; elapsed={time.monotonic()-started:.0f}s",flush=True)
+def tracked_import(root,zip_path,inventory,reviews,historical=False):
+    state.update(archive=Path(zip_path).name,total=0,completed=0,current='',phase='opening archive and reading COCO metadata')
+    print(f'[import] Opening {zip_path}',flush=True)
+    with zipfile.ZipFile(zip_path) as z:
+        state['total']=sum(len(json.loads(z.read(n))['images']) for n in z.namelist() if n.endswith('_annotations.coco.json'))
+    print(f"[import] {state['archive']}: {state['total']} images; validating labels, then decoding and saving original-size images/masks.",flush=True)
+    result=original_import(root,zip_path,inventory,reviews,historical=historical)
+    state['phase']='checking input/split metadata'
+    print(f"[import] Archive complete: {len(result)} reviewed images.",flush=True)
+    return result
+def tracked_match(filename,rows):
+    state.update(current=str(filename),phase='matching identity, checking review and decoding image')
+    print(f"[import {state['completed']+1}/{state['total']}] {filename}",flush=True)
+    return original_match(filename,rows)
+def tracked_rasterize(*args,**kwargs):
+    state['phase']='decoding/rasterizing visible-fabric masks'
+    result=original_rasterize(*args,**kwargs)
+    state['phase']='writing original-size image and mask PNG files to Drive'
+    return result
+def tracked_sha(path):
+    state['phase']='hashing the saved mask'
+    result=original_sha(path)
+    if Path(path).parent.name=='reviewed_masks':
+        state['completed']+=1;state['all_completed']+=1
+        print(f"[import {state['completed']}/{state['total']}] Saved image + mask; mask hash OK.",flush=True)
+    return result
+threading.Thread(target=heartbeat,daemon=True).start()
+data.import_coco,data.match_image,data.rasterize,data.sha=tracked_import,tracked_match,tracked_rasterize,tracked_sha
+try:
+    from fashionfit_v4.__main__ import main
+    sys.argv=[sys.argv[0],'import','--root',str(root),'--drive',str(drive)]
+    main()
+    print(f"[import] COMPLETE: {state['all_completed']} images imported; frozen split checks passed; elapsed={time.monotonic()-started:.1f}s",flush=True)
+finally:
+    stop.set()
+    data.import_coco,data.match_image,data.rasterize,data.sha=original_import,original_match,original_rasterize,original_sha
+'''
+
+def import_progress_cell():
+    return "# Same review/split gates, with unbuffered per-image progress.\n"+\
+        'import_runner = CODE / "import_with_progress.py"\n'+\
+        'import_runner.write_text('+repr(textwrap.dedent(IMPORT_RUNNER).strip())+', encoding="utf-8")\n'+\
+        'checked([PY, "-u", import_runner, ROOT, ROOT.parent], "import_progress.log")'
+
 def notebook(name,title,cells,gpu=False):
     data=dict(nbformat=4,nbformat_minor=5,metadata=dict(kernelspec=dict(name='python3',display_name='Python 3'),language_info=dict(name='python'),colab=dict(name=name),**({'accelerator':'GPU'} if gpu else {})),
         cells=[md('# '+title+'\n\n26 November 2026. Separate advisor-required extension. Existing research folders are preserved.\n\nThis notebook has been syntax-checked locally; GPU execution and model quality must be verified in Colab.'),code(BOOT.replace('__CODE_SHA__',CODE_SHA)),code(GPU if gpu else CPU),*cells])
@@ -130,7 +187,7 @@ def build():
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
         for folder in ['fashionfit_v4','tests']:
             for p in sorted((HERE/folder).glob('*.py')):
-                if p.name not in {'test_package.py','test_server_contract.py','test_audit_progress.py'}: z.write(p,p.relative_to(HERE).as_posix())
+                if p.name not in {'test_package.py','test_server_contract.py','test_audit_progress.py','test_import_progress.py'}: z.write(p,p.relative_to(HERE).as_posix())
         z.write(HERE/'requirements_gpu.txt','requirements_gpu.txt')
     CODE_SHA=hashlib.sha256(archive.read_bytes()).hexdigest()
     notebook('00_Audit_and_Prepare.ipynb','00 — Audit source images and prepare the annotation plan',[
@@ -139,7 +196,7 @@ def build():
         md('Next: manually correct the masks in the existing FashionFit-PK-V3-Kids-Formal Roboflow job. Export original, approved images as COCO Segmentation with no resizing or augmentation. Put the ZIP in `04_ANNOTATION/incoming/V3_REVIEWED.coco.zip`. Follow ANNOTATION_GUIDE.txt. Zero new masks are assumed reviewed until you actually review them.')])
     notebook('01_Import_Reviewed_Labels_Freeze.ipynb','01 — Import genuine reviewed masks and freeze splits',[
         md('Complete `04_ANNOTATION/reviewed_images.csv` from the template. Exact fields: image_id, reviewer_id, reviewed_at (YYYY-MM-DD), review_status=human_reviewed, notes. Only list images you genuinely inspected and corrected. The COCO export must contain exactly reviewed originals, not unreviewed or augmented examples.'),
-        code("study('import')"),
+        code(import_progress_cell()),
         code('''
         from fashionfit_v4.data import read_csv,write_csv
         rows=read_csv(ROOT/'05_SPLITS/frozen.csv')
