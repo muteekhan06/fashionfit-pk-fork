@@ -1,6 +1,6 @@
 {
   "package": "FashionFit_PK_Advisor_V4_2026-11-26",
-  "code_sha256": "84b862fca88cb0aed1656d2d674883db978742faaa5a818274e8d521ace01fb0",
+  "code_sha256": "6125fe6b635ab95cca229454038874d1196c36c5b3caa561ff8377abe0ac7f8c",
   "gpu_execution": "not_executed_locally",
   "human_review": "pending_actual_Roboflow_corrections",
   "files": {
@@ -9,15 +9,15 @@
     "00_START_HERE/OFFICIAL_SOURCES.txt": "265a5689d20609f439bf776809e731a4b959bc55fe7e0248c33f9c56c7b5a22f",
     "00_START_HERE/RUN_ORDER.txt": "1a57989ecdaccf994b3d1d41ef260813ccac62844fe433b5b4a29d1256094b59",
     "00_START_HERE/VERIFICATION.txt": "a4c5d3a0b990da0f02bce4e52ef076ed08f5ffa47cf16ac46eff8ed522c850b7",
-    "07_CODE/CODE_SHA256.txt": "c17377c928085c61511c168969647c4325a73cde4ea628f60c57933007955323",
-    "07_CODE/FashionFit_Advisor_V4_Code.zip": "84b862fca88cb0aed1656d2d674883db978742faaa5a818274e8d521ace01fb0",
-    "08_NOTEBOOKS/00_Audit_and_Prepare.ipynb": "e963899b66e4adc709ec4c9930b72c20c65d25f56f1ac2cfc4efbfb141b6558e",
-    "08_NOTEBOOKS/01_Import_Reviewed_Labels_Freeze.ipynb": "bb6f2dc2d234675c0adacb6e1592b625a1c61ce6551b4fe3d224c3ef00012c47",
-    "08_NOTEBOOKS/02_Train_and_Evaluate_Universal_Parser.ipynb": "d4a0450342139767fec27da63cbe0e81dcac6f4f3e7a38808566b780fe8dd485",
-    "08_NOTEBOOKS/03_SOTA_Kids_Bridal_CrossAge.ipynb": "caeaaf7a2f22a5940202a02ea17b89960ea6e96cd21beb64e7ffef979eebb578",
-    "08_NOTEBOOKS/04_Mask_Ablation.ipynb": "ba1cd78a3535a48b2f9289d57ba68cb93d446471232073b5f86c8b3cd795355d",
-    "08_NOTEBOOKS/05_Blind_Review_and_Report.ipynb": "f27918b39622d1cc4cacd9863484d078eb2615c2e2217db57b28817ff4992cca",
-    "08_NOTEBOOKS/06_Live_GPU_Server.ipynb": "b0ff6f60f5888cc265bf9a44d8624e898d1284467cf580bc16d8fbabffd7d3ed",
-    "08_NOTEBOOKS/07_Genuine_CatVTON_LoRA.ipynb": "8267f83f1bf7143778289f4cdd6ea4e82384e9c2f13f19713fb47d1e4624d151"
+    "07_CODE/CODE_SHA256.txt": "75f2947459cb7531a50d1deb40e0405e435ea7f0e018cd6aee646f59b05a483e",
+    "07_CODE/FashionFit_Advisor_V4_Code.zip": "6125fe6b635ab95cca229454038874d1196c36c5b3caa561ff8377abe0ac7f8c",
+    "08_NOTEBOOKS/00_Audit_and_Prepare.ipynb": "ee58be1f8198065acaf9a2a234b136fd719be69ee7323609900c7a86b11dfaf5",
+    "08_NOTEBOOKS/01_Import_Reviewed_Labels_Freeze.ipynb": "1d1765ca7afd33600625ed6f9fc50b94f73d50e90667312242dc6d4ed9551c1b",
+    "08_NOTEBOOKS/02_Train_and_Evaluate_Universal_Parser.ipynb": "31faa41d1e7f44e932fac35da2497e5c8862d15f83e860619bcd2ec69ef5c795",
+    "08_NOTEBOOKS/03_SOTA_Kids_Bridal_CrossAge.ipynb": "af5ee199b8b6ec042e28f925a4c035ebc15cfe638450a05110826d1139f4f0d3",
+    "08_NOTEBOOKS/04_Mask_Ablation.ipynb": "4d898c86ae58d1bbb6b2fd25857c170fa11f6b9cef5854a6fba1c0c7a1a3243e",
+    "08_NOTEBOOKS/05_Blind_Review_and_Report.ipynb": "959d27b12b279abc44d587dee693db87cc4929d6eea9f5dd74d8cf9c58d8d9e0",
+    "08_NOTEBOOKS/06_Live_GPU_Server.ipynb": "53e118c4ac3d793b5525627d0ee24df784e50a826b6468f25cf9d9702d91bbd9",
+    "08_NOTEBOOKS/07_Genuine_CatVTON_LoRA.ipynb": "11a8961c5011246aa0a34d82d7871626d35f0a0ed45c15e9478cf4e23c6af9e9"
   }
 }

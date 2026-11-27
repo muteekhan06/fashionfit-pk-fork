@@ -202,11 +202,11 @@ def build():
         rows=read_csv(ROOT/'05_SPLITS/frozen.csv')
         path=ROOT/'04_ANNOTATION/garment_attributes.csv'
         if not path.exists():
-            write_csv(path,[dict(image_id=r['image_id'],domain=r['domain'],age_group='unknown',single_person='unknown',garment_type='unknown',notes='') for r in rows if r['split']=='test'])
+            write_csv(path,[dict(image_id=r['image_id'],domain=r['domain'],age_group='unknown',single_person='unknown',garment_type='unknown',case_eligible='unknown',notes='') for r in rows if r['split']=='test'])
         print('Inspect the held-out source/recipient images and complete:',path)
-        print('age_group: adult / child; single_person: true / false; garment_type: kurta_suit / lehenga_choli / gown / other.')
+        print('age_group: adult / child (catalog cohort); single_person: true / false; garment_type: kurta_suit / lehenga_choli / gown / other; case_eligible: true / false.')
         '''),
-        md('Before the next cell: fill garment_attributes.csv after viewing each proposed test image. Only single_person=true with verified age group is eligible. Mark actual separate lehenga + choli as lehenga_choli; a long single-piece gown or formal kameez with trousers is not a lehenga. Never alter the frozen split to improve scores.'),
+        md('Before the next cell: fill garment_attributes.csv after viewing each proposed test image. Only single_person=true with an assessed catalog age cohort and case_eligible=true is eligible. Case eligibility is separate from person count: mark cropped, seated, unsuitable-view and out-of-scope controls false without changing their true person count or cohort. Catalog cohorts do not establish chronological ages. Mark actual separate lehenga + choli as lehenga_choli; a long single-piece gown or formal kameez with trousers is not a lehenga. Never alter the frozen split to improve scores.'),
         code("study('cases')\n"+SHOW+"\ndisplay(pd.read_csv(ROOT/'05_SPLITS/cases.csv'))\nprint((ROOT/'05_SPLITS/pending_scenarios.json').read_text())\nfor p in sorted((ROOT/'05_SPLITS/case_review').glob('*.jpg')):\n    with Image.open(p) as im: display(im.copy())"),
         md('Review every source→recipient pair above before generation. Up to four cases per mandatory scenario (24 total) are planned. Missing real lehenga references or age-verified recipients remain pending, not successful. Cases may be rebuilt before any generation protocol exists; afterward use a new study version.')])
     notebook('02_Train_and_Evaluate_Universal_Parser.ipynb','02 — Train a three-domain SegFormer-B2 and evaluate held-out masks',[

@@ -18,6 +18,7 @@ def cases(root,n=4):
     attributes=root/'04_ANNOTATION/garment_attributes.csv'
     attrs={r['image_id']:r for r in read_csv(attributes)} if attributes.exists() else {}
     rows=[dict(r,**{k:v for k,v in attrs.get(r['image_id'],{}).items() if k not in {'image_id','domain'}}) for r in rows]
+    rows=[r for r in rows if (r.get('case_eligible') or 'true').strip().lower()=='true']
     rows=[r for r in rows if r.get('single_person')=='true' and r.get('age_group')==('child' if r['domain']=='kids_ethnic' else 'adult')]
     rows=[r for r in rows if r['split']=='test']
     pools={d:[r for r in rows if r['domain']==d] for d in ('adult_pret','kids_ethnic','wedding_formals')}
@@ -25,6 +26,9 @@ def cases(root,n=4):
     for donor,target,mode in [('adult_pret','adult_pret','upper_body'),('kids_ethnic','kids_ethnic','upper_body'),
             ('adult_pret','kids_ethnic','upper_body'),('kids_ethnic','adult_pret','upper_body'),
             ('wedding_formals','adult_pret','upper_body'),('wedding_formals','adult_pret','flared_lehenga')]:
+        if not pools[target]:
+            pending.append(dict(scenario=scenario(donor,target,mode),reason='No eligible held-out recipient with verified catalog cohort and adequate image coverage'))
+            continue
         for i,t in enumerate(pools[target][:n]):
             donors=[r for r in pools[donor] if r['family_id']!=t['family_id']]
             if mode=='flared_lehenga': donors=[r for r in donors if r.get('garment_type')=='lehenga_choli']
@@ -41,17 +45,20 @@ def cases(root,n=4):
     if path.exists() and read_csv(path)!=plan:
         if any((root/'10_RUNS').glob('*/protocol.json')):
             raise ValueError('Case inputs changed after generation started. Use a new study root; preserve existing evidence.')
-    write_csv(path,plan); return plan
+    fields=['case_id','source_image_id','target_image_id','source_domain','target_domain','scenario','mode','source_family','target_family','reference_type','age_evidence']
+    write_csv(path,plan,fields); return plan
 
 def case_gallery(root):
     plan=cases(root); index={r['image_id']:r for r in read_csv(root/'03_METADATA/inventory.csv')}
     folder=root/'05_SPLITS/case_review'; folder.mkdir(parents=True,exist_ok=True)
-    for c in plan:
+    print(f'Preparing {len(plan)} case-review pairs from Drive images...',flush=True)
+    for number,c in enumerate(plan,1):
+        print(f"[case {number}/{len(plan)}] {c['case_id']} {c['scenario']}",flush=True)
         p=Image.new('RGB',(600,440),'white'); draw=ImageDraw.Draw(p)
         for i,key in enumerate(['source_image_id','target_image_id']):
             im=Image.open(index[c[key]]['image_path']).convert('RGB'); im=ImageOps.contain(im,(300,400)); p.paste(im,(300*i,30))
         draw.text((5,5),c['case_id']+' '+c['scenario']+' | source outfit -> recipient',fill='black'); p.save(folder/(c['case_id']+'.jpg'))
-    print('Review intended age group, one recipient, body coverage and different garments before generation:',folder)
+    print('Review intended age group, one recipient, body coverage and different garments before generation:',folder,flush=True)
 
 def run(root,model_name='catvton',parser_kind='baseline',ablation=False,lora=None):
     import torch
