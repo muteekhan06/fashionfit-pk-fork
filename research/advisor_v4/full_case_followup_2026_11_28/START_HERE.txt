@@ -1,0 +1,74 @@
+FASHIONFIT - NEXT ACTIONS - 28 NOVEMBER 2026
+
+1. OPEN THE NEW GPU NOTEBOOK (03C)
+https://colab.research.google.com/drive/1HQG9ndFTriyQm0rKEKSWHW3ZUN8qZJOr
+Select Runtime > Change runtime type > T4 GPU > Save.
+Run all cells from the top. Mount the same Google Drive when prompted.
+No ZIP upload, annotation, parameter change or retraining is required.
+It verifies and reuses the eight 03B images, then generates the missing twelve.
+Allow approximately 1.5-2 hours generation plus setup; speed varies.
+If disconnected, reconnect to T4 and run from the top to resume saved successes.
+Expected final generation status: planned=20, succeeded=20, reused=8,
+newly_generated=12, failed=0, not_run=0.
+Keep the original runs and code ZIP. A mismatch stops rather than silently replacing evidence.
+
+2. CHECK THE NEW RESULTS
+New folder:
+MyDrive/FashionFit_PK_Advisor_V4_2026-11-26/10_RUNS/reference_strategy_fashn_modelphoto_full20_v1/
+The notebook displays all twenty paired comparison galleries.
+Do not call a visually attractive full outfit a successful top-only edit if it
+also changed the recipient's trousers/skirt or imported an unwanted dupatta.
+
+3. DOWNLOAD THE TWO HUMAN REVIEW PACKETS
+The last 03C cell creates them automatically once all four runs have twenty outputs:
+MyDrive/FashionFit_PK_Advisor_V4_2026-11-26/11_REPORTS/blind_full20_v2/
+You take REVIEW_mutee.zip. Abdullah takes REVIEW_abdullah.zip.
+Each ZIP contains 80 comparison images, instructions and that reviewer's CSV.
+The eight diagnostic outputs are reused, never counted again as extra cases.
+Do not open/share private/KEY.csv while scoring.
+
+4. SCORE INDEPENDENTLY
+Open images/BLIND_001.jpg etc. Match the blind ID in your CSV (row order differs
+between reviewers). Compare original donor, recipient before, and result.
+Fill integer scores 1-5 for design, silhouette, identity, artifact cleanliness
+and scope. Also fill major_artifact and scope_violation as true/false,
+important failure notes, and the actual date YYYY-MM-DD.
+Keep the supplied output_id and reviewer_id unchanged. Do not discuss scores
+until both have finished. Read INSTRUCTIONS.txt for the common scoring rule.
+AI notes and synthetic mock-test scores are never human evaluation data.
+
+5. UPLOAD THE COMPLETED CSVS ONLY
+Replace the blank templates at these exact paths:
+11_REPORTS/blind_full20_v2/reviews_mutee.csv
+11_REPORTS/blind_full20_v2/reviews_abdullah.csv
+Avoid differently named duplicates. Leave old blind_v1 ratings unchanged.
+
+6. RUN THE NEW CPU REPORT NOTEBOOK (05B)
+https://colab.research.google.com/drive/1k2nd6CwmcqfjyU6SgQfMi8fsT9YiDHEZ
+CPU runtime is enough. Run all cells after uploading both completed CSVs.
+It verifies evidence and IDs, reports incomplete ratings honestly, calculates
+per-method/per-scenario acceptance and paired case score differences, and saves
+11_REPORTS/blind_full20_v2/RESULTS_EXPORT.zip.
+
+WHAT IS STILL PENDING
+No GPU generation for this new 03C extension has run as part of preparation.
+Human ratings for these 80 outputs must be provided by the actual reviewers.
+Verified adult lehenga/choli full-outfit cases are still missing. Formal tops
+and accidental child skirt transfer do not complete full bridal evaluation.
+Keep that as a separately versioned supplementary study with verified garment
+construction and reviewed masks; do not alter the current frozen test set.
+Do not run old Notebook04's six-scenario ablation or LoRA training to hide this gap.
+No current finding proves exact fit, production readiness, perfect embroidery,
+or that VTON fine-tuning is necessary. These are separate research questions.
+
+ARCHITECTURE
+Notebook03C embeds three isolated scripts into Colab's ephemeral CODE folder.
+The original core ZIP and previously saved notebooks are not replaced.
+Existing 03B source, raw images and masks stay unchanged.
+The full20 protocol fixes model source/weights, case pairs, source image hashes,
+seed/steps/guidance, input type, hardware/precision and reuse ancestry.
+03C creates a new full20 output folder; 05B uses a new blind_full20_v2 review.
+The scoring packet shows the same original donor photograph for every method,
+keeps method keys outside reviewer ZIPs, and preserves human CSVs on rerun.
+CatVTON baseline-vs-adapted target masks and FASHN cutout-vs-original-photo
+processing are reported as distinct comparisons. No VTON LoRA is applied.
